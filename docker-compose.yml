@@ -1,0 +1,19 @@
+services:
+  flagforge:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-only-development-key-not-for-public-use-change-me-1234567890}
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"\n      DJANGO_CSRF_TRUSTED_ORIGINS: ""
+      DJANGO_DB_PATH: "/app/data/db.sqlite3"
+      SECURE_SSL_REDIRECT: "False"\n      SECURE_HSTS_SECONDS: "0"
+      SESSION_COOKIE_SECURE: "False"
+      CSRF_COOKIE_SECURE: "False"
+    volumes:
+      - flagforge_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  flagforge_data:

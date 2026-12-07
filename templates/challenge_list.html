@@ -1,26 +1,15 @@
 {% extends "base.html" %}
-
+{% block title %}Challenges | FlagForge{% endblock %}
 {% block content %}
-
 <h2>Available Challenges</h2>
-
+<p class="muted">Choose a challenge to view its description and submit a flag. You must be logged in to open a challenge.</p>
 {% for challenge in challenges %}
-
-    <h3>
-        <a href="{% url 'challenge_detail' challenge.id %}">
-            {{ challenge.title }}
-        </a>
-    </h3>
-
-    <p>Category: {{ challenge.category }}</p>
-    <p>Points: {{ challenge.points }}</p>
-
-    <hr>
-
+    <section class="challenge">
+        <h3><a href="{% url 'challenge_detail' challenge.id %}">{{ challenge.title }}</a></h3>
+        <p>Category: {{ challenge.category }} | Points: {{ challenge.points }}</p>
+        {% if challenge.id in solved_ids %}<strong>Solved</strong>{% endif %}
+    </section>
 {% empty %}
-
     <p>No challenges are currently available.</p>
-
 {% endfor %}
-
 {% endblock %}

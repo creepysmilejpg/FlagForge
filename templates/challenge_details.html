@@ -1,32 +1,22 @@
 {% extends "base.html" %}
-
+{% block title %}{{ challenge.title }} | FlagForge{% endblock %}
 {% block content %}
-
+<p><a href="{% url 'challenge_list' %}">← Back to challenges</a></p>
 <h2>{{ challenge.title }}</h2>
-
-<p>{{ challenge.description }}</p>
-
-<p>Category: {{ challenge.category }}</p>
-<p>Points: {{ challenge.points }}</p>
-
+<p>Category: {{ challenge.category }} | Points: {{ challenge.points }}</p>
+<p>{{ challenge.description|linebreaksbr }}</p>
 <hr>
-
 {% if already_solved %}
-
-    <p>You have already solved this challenge!</p>
-
+    <p><strong>You have already solved this challenge!</strong></p>
+{% elif remaining_attempts <= 0 %}
+    <p>You have reached the incorrect-attempt limit. Please wait five minutes before trying again.</p>
 {% else %}
-
     <h3>Submit Flag</h3>
-
+    <p class="muted">{{ remaining_attempts }} attempt(s) remaining in the current five-minute window.</p>
     <form method="post">
         {% csrf_token %}
-
         {{ form.as_p }}
-
-        <button type="submit">Submit</button>
+        <button type="submit">Submit Flag</button>
     </form>
-
 {% endif %}
-
 {% endblock %}

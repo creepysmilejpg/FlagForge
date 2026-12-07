@@ -5,10 +5,11 @@ venv/
 env/
 db.sqlite3
 .env
+.env.example
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 .coverage
 htmlcov/
-.pytest_cache/
+.pytest_cache/\n# Local environment and generated files\n.env\nstaticfiles/\n*.log\n
